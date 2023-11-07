@@ -1,7 +1,10 @@
 ﻿namespace CastleModel
 {
-    public class Class1
+    public enum Suit: byte
     {
-
+        CLUB=1,
+        SPADE,
+        HEART,
+        DIAMOND
     }
 }
