@@ -1,4 +1,5 @@
 using CastleModel;
+using static CastleModel.Card;
 
 namespace TestCastleModel
 {
