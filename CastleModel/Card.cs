@@ -112,6 +112,13 @@ namespace CastleModel
         }
 
         
+    
+        public bool canCover(Card card)
+        {
+            return card.Figure.Value -this.Figure.Value ==1 && this.Color==card.Color;
+        }
+
     }
+        
     #endregion
 }
