@@ -34,7 +34,7 @@ namespace CastleModel
         {
             cards.Add(c);
         }
-        public  abstract bool canPush();
+        public  abstract bool canPush(Card card);
 
         public void clear()
         {
