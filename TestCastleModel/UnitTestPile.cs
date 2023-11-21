@@ -10,7 +10,7 @@ namespace TestCastleModel
     [TestClass]
     public class TestPile : Pile
     {
-        public  override bool canPush()
+        public  override bool canPush(Card card)
         {
             return true;
         }
