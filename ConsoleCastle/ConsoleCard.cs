@@ -299,6 +299,17 @@ namespace ConsoleCastle
             Console.BackgroundColor = bg_previous;
         }
 
+        public void Clear()
+        {
+            for(int i = 0; i < NbLines; ++i)
+            {
+                for (int j = 0; j < NbColumns; ++j)
+                {
+                    screen[i, j] = null;
+                }
+            }
+        }
+
 
 
 
