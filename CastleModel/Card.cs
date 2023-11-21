@@ -67,7 +67,7 @@ namespace CastleModel
 
             public override string ToString()
             {
-                return "La face de la carte est" + acceptedValues[Value - 1];
+                return   acceptedValues[Value - 1];
             }
 
         }

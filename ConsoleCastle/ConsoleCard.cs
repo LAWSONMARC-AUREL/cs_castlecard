@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CastleModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -36,8 +37,8 @@ namespace ConsoleCastle
         public class CharCase
         {
             public char Char { get; set; }
-            public ConsoleColor Console { get; set; }
-            public ConsoleColor Background { get; set; }
+            public ConsoleColor Color { get; set; }
+            public ConsoleColor BackgroundColor { get; set; }
 
         }
 
@@ -45,14 +46,16 @@ namespace ConsoleCastle
         {
             NbColumns = ncolumns;
             NbLines = nline;
-            if(ncolumns==-1|| ncolumns > Console.WindowHeight)
+            if(ncolumns==-1|| ncolumns > Console.WindowWidth)
             {
-                    NbColumns =Console.WindowHeight;
+                    NbColumns =Console.WindowWidth;
             }
-            if(nline==-1|| nline> Console.WindowWidth)
+            if(nline==-1|| nline> Console.WindowHeight)
             {
-                NbLines=Console.WindowWidth;
+                NbLines=Console.WindowHeight;
             }
+            screen = new CharCase?[NbLines,NbColumns];
+            Console.SetWindowSize(NbColumns,NbLines);
                 
         }
         public CharCase? this[int li, int co]
@@ -75,5 +78,229 @@ namespace ConsoleCastle
             }
             
         }
+
+        public void Print(string s, int column, int li,ConsoleColor fg = _foregroundColor, ConsoleColor bg = _backgroundColor)
+        {
+            for (int i = 0, co = column; i < s.Length && co < screen.GetLength(1); ++i, ++co)
+            {
+                this[li, co] = new CharCase
+                {
+                    Char = s[i],
+                    BackgroundColor = bg,
+                    Color = fg
+                };
+            }
+        }
+
+        public void Print(Card? c, int column, int line)
+        {
+            int li = line;
+            int co = column;
+            if (c is null)
+            {
+                ConsoleColor bg = _backgroundColor;
+                ConsoleColor fg = _foregroundColor;
+                int i;
+                // Première ligne
+                this[li, co] = new CharCase
+                {
+                    Char = left_up_corner,
+                    Color = fg,
+                    BackgroundColor = bg
+                };
+                for (i = 1; i <= 3; ++i)
+                    this[li, co + i] = new CharCase
+                    {
+                        Char = horiz_corner,
+                        Color = fg,
+                        BackgroundColor = bg
+                    };
+                    this[li, co + 4] = new CharCase
+                    {
+                        Char = right_up_corner,
+                        Color = fg,
+                        BackgroundColor = bg
+                    };
+                int j;
+                for (i = 1; i <= 3; ++i)
+                {
+                    for (j = 0; j < 5; ++j)
+                    {
+                        this[li + i, co + j] = new CharCase
+                        {
+                            Char = j == 0 || j == 4 ? vert_corner : ' ',
+                            Color = fg,
+                            BackgroundColor = bg
+                        };
+                    }
+                }
+                char car;
+                for (i = 0; i <= 4; ++i)
+                {
+                    if (i == 0) car = left_dwn_corner;
+                    else if (i == 4) car = right_dwn_corner;
+                    else car = horiz_corner;
+                    this[li + 4, co + i] = new CharCase
+                    {
+                        Char = car,
+                        Color = fg,
+                        BackgroundColor = bg
+                    };
+                }
+            }
+            else
+            {
+                ConsoleColor forecolor = ConsoleColor.Cyan;
+                ConsoleColor bg = ConsoleColor.Black;
+                char color = ' ';
+                switch (c.Color)
+                {
+                    case Card.Suit.SPADE:
+                        color = _pique;
+                        break;
+                    case Card.Suit.CLUB:
+                        color = _trefle;
+                        break;
+                    case Card.Suit.HEART:
+                        color = _coeur;
+                        forecolor = ConsoleColor.Red;
+                        break;
+                    default:
+                        color = _carre;
+                        forecolor = ConsoleColor.Red;
+                        break;
+                }
+                string face = c.Figure.ToString();
+                string lface = face + " ";
+                string rface = " " + face;
+                if (c.Figure.Value == 10)
+                    lface = rface = face;
+                if (!c.Visible) forecolor = ConsoleColor.White;
+                char[] car = new char[5];
+                for (int i = 0; i <= 4; ++i)
+                {
+                    if (i == 0)
+                    {
+                        car[0] = left_up_corner2;
+                        car[1] = car[2] = car[3] = horiz_corner2;
+                        car[4] = right_up_corner2;
+                    }
+                    else if (i == 4)
+                    {
+                        car[0] = left_dwn_corner2;
+                        car[4] = right_dwn_corner2;
+                        car[1] = car[2] = car[3] = horiz_corner2;
+                    }
+                    else
+                    {
+                        car[0] = car[4] = vert_corner2;
+                        if (c.Visible)
+                        {
+                            switch (i)
+                            {
+                                case 1:
+                                    car[1] = lface[0]; car[2] = lface[1];
+                                    car[3] = color;
+                                    break;
+                                case 2:
+                                    car[1] = car[3] = ' ';
+                                    car[2] = color;
+                                    break;
+                                case 3:
+                                    car[1] = color;
+                                    car[2] = rface[0]; car[3] = rface[1];
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            car[1] = car[2] = car[3] = _background;
+                        }
+                    }
+                    for (int j = 0; j <= 4; ++j)
+                    {
+                        this[li + i, co + j] = new CharCase
+                        {
+                            Char = car[j],
+                            Color = forecolor,
+                            BackgroundColor = bg
+                        };
+                    }
+                }
+            }
+        }
+        public int LastLine
+        {
+            get
+            {
+                int li = screen.GetLength(0) - 1;
+                bool empty = true;
+                while (li > 0 && empty)
+                {
+                    int co = 0;
+                    while (co < screen.GetLength(1) && screen[li, co] is null)
+                        ++co;
+                    empty = co == screen.GetLength(1);
+                    if (empty)
+                    {
+                        --li;
+                    }
+                }
+                return li;
+            }
+        }
+        public void Refresh()
+        {
+            Console.Clear();
+            ConsoleColor bg_previous = Console.BackgroundColor;
+            ConsoleColor previous = Console.ForegroundColor;
+            int lastLine = LastLine;
+            // Affichage de l'écran !
+            for (int li = 0; li <= lastLine; ++li)
+            {
+                ConsoleColor color = screen[li, 0] is null ? _foregroundColor : screen[li, 0].Color;
+                ConsoleColor bg_color = screen[li, 0] is null ? _backgroundColor :
+                screen[li, 0].BackgroundColor;
+                string s = "";
+                for (int co = 0; co < screen.GetLength(1); ++co)
+                {
+                    if (screen[li, co] is null)
+                    {
+                        screen[li, co] = new CharCase
+                        {
+                            Char = ' ',
+                            Color = color,
+                            BackgroundColor = _backgroundColor
+                        };
+                    }
+                    if (screen[li, co].Color == color && screen[li, co].BackgroundColor == bg_color)
+                    {
+                        s += screen[li, co].Char;
+                    }
+                    else
+                    {
+                        if (s.Length > 0)
+                        {
+                            Console.ForegroundColor = color;
+                            Console.BackgroundColor = bg_color;
+                            Console.Write(s);
+                        }
+                        color = screen[li, co].Color;
+                        bg_color = screen[li, co].BackgroundColor;
+                        s = screen[li, co].Char.ToString();
+                    }
+                }
+                Console.ForegroundColor = color;
+                Console.BackgroundColor = bg_color;
+                Console.WriteLine(s);
+            }
+            Console.WriteLine();
+            Console.ForegroundColor = previous;
+            Console.BackgroundColor = bg_previous;
+        }
+
+
+
+
     }
 }
