@@ -3,9 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.2.32526.322
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CastleModel", "CastleModel\CastleModel.csproj", "{85D9FC05-3B24-4983-8DF0-0C28031D99E4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CastleModel", "CastleModel\CastleModel.csproj", "{85D9FC05-3B24-4983-8DF0-0C28031D99E4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestCastleModel", "TestCastleModel\TestCastleModel.csproj", "{1EBC0BA1-37D5-4583-9019-BD23ED08EB20}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestCastleModel", "TestCastleModel\TestCastleModel.csproj", "{1EBC0BA1-37D5-4583-9019-BD23ED08EB20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleCastle", "ConsoleCastle\ConsoleCastle.csproj", "{64F48E3E-E625-4E43-BE95-DF8742A0DA5D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{1EBC0BA1-37D5-4583-9019-BD23ED08EB20}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1EBC0BA1-37D5-4583-9019-BD23ED08EB20}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1EBC0BA1-37D5-4583-9019-BD23ED08EB20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{64F48E3E-E625-4E43-BE95-DF8742A0DA5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64F48E3E-E625-4E43-BE95-DF8742A0DA5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64F48E3E-E625-4E43-BE95-DF8742A0DA5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64F48E3E-E625-4E43-BE95-DF8742A0DA5D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
