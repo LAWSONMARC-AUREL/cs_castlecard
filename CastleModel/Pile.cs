@@ -59,5 +59,10 @@ namespace CastleModel
         {
             return $"{Name+Number}";
         }
+
+        public IEnumerator<Card> GetEnumerator()
+        {
+            return cards.GetEnumerator();
+        }
     }
 }
