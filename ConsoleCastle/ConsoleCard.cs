@@ -310,6 +310,34 @@ namespace ConsoleCastle
             }
         }
 
+        public void Print(Pile cards,int column,int line)
+        {
+            if (!cards.Empty)
+            {
+                Print(cards.Last,column,line);
+            }
+            else
+            {
+                Print(null as Card, column, line);
+            }
+        }
+
+        public  void Print(Column col, int column, int line)
+        {  
+            
+            if (!col.Empty)
+            {   IEnumerator<Card> colonne=col.GetEnumerator();
+                while (colonne.MoveNext())
+                {
+                   Print(colonne.Current,column,line);
+                    line += 2;
+                }
+            }
+            else
+            {
+                Print(null as Card, column, line);
+            }
+        }
 
 
 
