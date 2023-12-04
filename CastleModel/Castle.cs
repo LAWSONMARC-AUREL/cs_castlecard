@@ -1,0 +1,92 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CastleModel
+{
+    public class Castle
+    {
+        private Deck deck;
+        private Column[] columns;
+        private Heap[] heaps;
+        private BaseHeap[] baseHeaps;
+
+        public BaseHeap[] BaseHeaps { get { return baseHeaps; }  }
+        public Column[] Columns { get { return columns; }}
+        public Heap[] Heaps { get { return heaps; }}
+        public Deck Deck { get { return deck; }}
+        public bool Finished { get; }
+
+
+        public Castle()
+        {
+            heaps = new Heap[3];
+            heaps[0] = new Heap(1);
+            heaps[1] = new Heap(2);
+            heaps[2] = new Heap(3);
+            columns=new Column[6];
+            for(int i = 0; i < columns.Length; i++)
+            {
+                columns[i]=new Column(i+1);
+            }
+            baseHeaps = new BaseHeap[4];
+            for(int i = 0; i < baseHeaps.Length; i++)
+            {
+                baseHeaps[i]=new BaseHeap(i+1);
+
+            }
+            deck = new Deck(1);
+            
+        }
+
+        public void Distribute()
+        {
+            foreach(Heap heap in Heaps)
+            {
+                heap.clear();
+            }
+            foreach(BaseHeap baseHeap in BaseHeaps)
+            {
+                baseHeap.clear();
+            }
+            Deck.clear();
+            foreach(Column column in Columns)
+            {
+                column.clear();
+            }
+
+            baseHeaps[0].Push(new Card(1, Card.Suit.CLUB, true));
+            baseHeaps[1].Push(new Card(1, Card.Suit.DIAMOND, true));
+            baseHeaps[2].Push(new Card(1, Card.Suit.HEART, true));
+            baseHeaps[3].Push(new Card(1, Card.Suit.SPADE, true));
+
+            Random random = new Random();
+            List<Card> cards = new List<Card>();
+            for(int i = 2;i<14;i++)
+            {
+                cards.Add(new Card(i, Card.Suit.CLUB,true));
+                cards.Add(new Card(i, Card.Suit.DIAMOND,true));
+                cards.Add(new Card(i,Card.Suit.HEART,true));
+                cards.Add(new Card(i,Card.Suit.SPADE,true));
+                
+            }
+
+            for(int i = 0; i < columns.Length; i++)
+            {
+                int index = random.Next(cards.Count);
+                columns[i].Push(cards[index]);
+                cards.RemoveAt(index);
+
+            }
+            while (cards.Count != 0)
+            {
+                int index=random.Next(cards.Count);
+                cards[index].Visible = false;
+                deck.Push(cards[index]);
+                cards.RemoveAt(index);
+            }
+        }
+    }
+}

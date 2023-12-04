@@ -24,9 +24,9 @@ namespace TestCastleModel
             Card card = new Card(10,Card.Suit.CLUB,true);
             Card card1 = new Card(1,Card.Suit.CLUB,true);
             Card card2 = new Card(2,Card.Suit.CLUB,true);
-            pile.push(card);
-            pile.push(card2);
-            pile.push(card1);
+            pile.Push(card);
+            pile.Push(card2);
+            pile.Push(card1);
             Assert.AreEqual(3,pile.Count);
      
         }
@@ -38,9 +38,9 @@ namespace TestCastleModel
             Card card = new Card(10, Card.Suit.CLUB, true);
             Card card1 = new Card(1, Card.Suit.CLUB, true);
             Card card2 = new Card(2, Card.Suit.CLUB, true);
-            pile.push(card);
-            pile.push(card2);
-            pile.push(card1);
+            pile.Push(card);
+            pile.Push(card2);
+            pile.Push(card1);
             pile.clear();
             Assert.IsTrue(pile.Empty);
         }
@@ -49,7 +49,7 @@ namespace TestCastleModel
         {
             TestPile pile = new TestPile();
             Card card = new Card(10, Card.Suit.CLUB, true);
-            pile.push(card);
+            pile.Push(card);
             Assert.AreEqual(card, pile.Last);
         }
 
@@ -60,9 +60,9 @@ namespace TestCastleModel
             Card card = new Card(10, Card.Suit.CLUB, true);
             Card card1 = new Card(1, Card.Suit.CLUB, true);
             Card card2 = new Card(2, Card.Suit.CLUB, true);
-            pile.push(card);
-            pile.push(card2);
-            pile.push(card1);
+            pile.Push(card);
+            pile.Push(card2);
+            pile.Push(card1);
             pile.pop();
             Assert.AreEqual(2,pile.Count);
             Assert.AreEqual(pile.Last, card1);

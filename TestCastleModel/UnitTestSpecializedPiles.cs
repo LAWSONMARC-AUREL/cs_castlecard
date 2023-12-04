@@ -18,7 +18,7 @@ namespace TestCastleModel
             Card card1 = new Card(1, Card.Suit.CLUB, true);
             Card card2 = new Card(2, Card.Suit.CLUB, true);
             Card card3 = new Card(4, Card.Suit.CLUB, true);
-            baseHeap.push(card1);
+            baseHeap.Push(card1);
             Assert.IsTrue(baseHeap.canPush(card2));
             Assert.IsFalse(baseHeap.canPush(card3));
         }
@@ -28,7 +28,7 @@ namespace TestCastleModel
             Heap h = new Heap();
             Card card1 = new Card(1, Card.Suit.CLUB, true);
             Card card2 = new Card(2, Card.Suit.CLUB, true);
-            h.push(card1);
+            h.Push(card1);
             Assert.IsTrue(h.canPush(card2));
 
         }
@@ -39,7 +39,7 @@ namespace TestCastleModel
             Card card1 = new Card(3, Card.Suit.CLUB, true);
             Card card2 = new Card(4, Card.Suit.CLUB, true);
             Card card3 = new Card(1, Card.Suit.CLUB, true);
-            C.push(card2);
+            C.Push(card2);
             Assert.IsTrue(C.canPush(card1));
             Assert.IsFalse(C.canPush(card3));
         }

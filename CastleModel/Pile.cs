@@ -30,7 +30,7 @@ namespace CastleModel
         public string Name { get; set; }
         public int Number { get; set; }
 
-        public void push(Card c)
+        public void Push(Card c)
         {
             cards.Add(c);
         }

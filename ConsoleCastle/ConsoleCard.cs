@@ -339,6 +339,29 @@ namespace ConsoleCastle
             }
         }
 
+        public void Print(Castle castle)
+        {
+            Print(castle.BaseHeaps[0], 1, 3);
+            Print(castle.BaseHeaps[1], 1, 10);
+            Print(castle.BaseHeaps[2], 43, 3);
+            Print(castle.BaseHeaps[3], 43, 10);
+            
+            Print(castle.Columns[0], 7,1);
+            Print(castle.Columns[1], 13,1);
+            Print(castle.Columns[2],19,1);
+            Print(castle.Columns[3], 25, 1);
+            Print(castle.Columns[4], 31, 1);
+            Print(castle.Columns[5], 37, 1);
+            int last = LastLine + 1;
+
+            Print(castle.Deck, 13, last);
+            Print(castle.Heaps[0], 25, last);
+            Print(castle.Heaps[1],31,last);
+            Print(castle.Heaps[2], 37, last);
+
+
+        }
+
 
 
     }
