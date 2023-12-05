@@ -37,7 +37,7 @@ namespace CastleModel
                 baseHeaps[i]=new BaseHeap(i+1);
 
             }
-            deck = new Deck(1);
+            deck = new Deck(heaps);
             
         }
 

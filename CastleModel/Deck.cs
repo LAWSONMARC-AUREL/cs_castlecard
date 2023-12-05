@@ -13,9 +13,9 @@ namespace CastleModel
         {
             return false;
         }
-        public Deck(Heap[] heaps,int number = 1)
+        public Deck(params Heap[] heaps)
         {
-            Number = number;
+            Number = 1;
             Name = "D";
             this.heaps = new Heap[heaps.Length];
             for (int i = 0; i < heaps.Length; i++)
@@ -26,7 +26,19 @@ namespace CastleModel
 
         public bool CanDistribute()
         {
-            if(!this.Empty)
+            return this.heaps.Length != 0 && this.heaps.Length >=3;
+        }
+        public void Distribute()
+        {
+            
+            if (CanDistribute())
+            {
+                for(int i = 0; i < this.heaps.Length; i++)
+                {
+                    heaps[i].Push(pop());
+                }
+            }
+
         }
 
     }
