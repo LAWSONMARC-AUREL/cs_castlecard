@@ -8,7 +8,7 @@ namespace CastleModel
 {
     public abstract class Pile
     {
-        private List<Card> cards= new List<Card>();
+        protected List<Card> cards= new List<Card>();
         public int Count { get { return cards.Count; } }
 
         public Card? Last

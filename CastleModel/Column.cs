@@ -8,6 +8,14 @@ namespace CastleModel
 {
     public class Column : Pile
     {
+        public Card? First
+        {
+            get
+            {
+                return Empty ? null : this.cards[0] ;
+            }
+        }
+            
         public override bool canPush(Card card)
         {
             return card.canCover(Last);
