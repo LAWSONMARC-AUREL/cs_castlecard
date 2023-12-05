@@ -88,5 +88,30 @@ namespace CastleModel
                 cards.RemoveAt(index);
             }
         }
+
+        public Pile GetPile(Move.Pile pile)
+        {
+            CastleModel.Pile[] _pile = null;
+            switch (pile.Name)
+            {
+                case Move.PileName.COLUMN :
+                    _pile = Columns;
+                    break;
+                case Move.PileName.HEAP:
+                    _pile= Heaps;
+                    break;
+                case Move.PileName.BASEHEAP :
+                    _pile= BaseHeaps;
+                    break;
+                case Move.PileName.DECK:
+                    return Deck;
+            }
+            if (pile.Number < 0 || pile.Number >= _pile.Length)
+            {
+                throw new ArgumentException($"Le numéro de pile {pile.Number} n'existe pas pour {pile.Name.ToString()} ");
+
+            }
+            return _pile[pile.Number.Value - 1];
+        }
     }
 }
