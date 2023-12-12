@@ -154,5 +154,21 @@ namespace CastleModel
             }
             return res;
         }
+        public void ApplyMove(Move move)
+        {
+           
+            Pile pile_source = this.GetPile(move.From);
+            pile_source.ApplyMove(this, move);
+            
+            
+            
+        }
+
+        public void ApplyMove(string move)
+        {
+            Move move1 = new Move(move);
+            ApplyMove(move1);
+        }
+
     }
 }

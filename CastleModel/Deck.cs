@@ -41,5 +41,10 @@ namespace CastleModel
 
         }
 
+        public override void ApplyMove(Castle castle, Move move)
+        {
+            Distribute();
+        }
+
     }
 }

@@ -17,6 +17,37 @@ namespace CastleModel
             Name = "H";
             Number = number;
         }
-        
+
+        public override void ApplyMove(Castle castle, Move move)
+        {
+           
+            if (move.To.Name == Move.PileName.BASEHEAP) 
+            {
+                int? n = castle.GetBaseHeapFor(Last);
+                if (n == null)
+                {
+                    throw new ArgumentException($"Aucun déplacement possible depuis le tas de distribution {Name} vers une pile base");
+                }
+                move.To.Number = n;
+                Pile c = castle.GetPile(move.To);
+                c.Push(this.pop());
+            }
+               
+            else if (move.To.Name == Move.PileName.COLUMN)
+            {
+                int? n = castle.GetColumnFor(Last,true);
+                if (n == null)
+                {
+                    throw new ArgumentException($"Aucun déplacement possible depuis le tas de distribution {Name} vers une pile colonne");
+
+                }
+                move.To.Number = n;
+                Pile c = castle.GetPile(move.To);
+                c.Push(this.pop());
+            }
+
+
+        }
+
     }
 }

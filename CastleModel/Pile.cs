@@ -64,5 +64,10 @@ namespace CastleModel
         {
             return cards.GetEnumerator();
         }
+
+        public virtual void ApplyMove(Castle castle, Move move)
+        {
+            throw new ArgumentException($"Un déplacement depuis la pile {this.Name}");
+        }
     }
 }
