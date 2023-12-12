@@ -113,5 +113,46 @@ namespace CastleModel
             }
             return _pile[pile.Number.Value - 1];
         }
+
+        public int? GetColumnFor(Card? card, bool b)
+        {
+            int? n = null;
+            foreach(Column col in Columns)
+            {
+                if (b)
+                {
+                    if (col.Empty)
+                    {
+                         n= col.Number;
+                    }
+                    else if (col.canPush(card))
+                    {
+                        return col.Number;
+                    }
+                }
+                else
+                {
+                    if(!(col.Empty) && col.canPush(card))
+                    {
+                        return col.Number;
+                    }
+                }
+                
+            }
+            return n;
+        }
+
+        public int? GetBaseHeapFor(Card card)
+        {
+            int? res = null;
+            foreach (BaseHeap b in baseHeaps)
+            {
+                if (b.canPush(card))
+                {
+                    res = b.Number;
+                }
+            }
+            return res;
+        }
     }
 }
