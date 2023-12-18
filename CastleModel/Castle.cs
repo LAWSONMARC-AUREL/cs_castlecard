@@ -17,7 +17,18 @@ namespace CastleModel
         public Column[] Columns { get { return columns; }}
         public Heap[] Heaps { get { return heaps; }}
         public Deck Deck { get { return deck; }}
-        public bool Finished { get; }
+        public bool Finished { get
+            {
+                foreach(BaseHeap bh in baseHeaps)
+                {
+                    if (bh.Count < 13)
+                    {
+                        return false;
+                    }
+
+                }
+                return true;
+            } }
 
 
         public Castle()

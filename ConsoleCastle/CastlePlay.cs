@@ -51,7 +51,7 @@ namespace ConsoleCastle
                 }
                 
 
-            } while (!ans.StartsWith("S") && ans != "");
+            } while ((!ans.StartsWith("S") && ans != "")&&!castle.Finished);
             console.Clear();
             
         }
