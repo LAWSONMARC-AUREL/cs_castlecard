@@ -14,6 +14,30 @@ namespace TestCastleModel
         {
             return true;
         }
+        public override Move.Pile MovePile
+        {
+            get
+            {
+                Move.Pile pile = new Move.Pile();
+                switch (this.Name)
+                {
+                    case "C":
+                        pile.Name = Move.PileName.COLUMN;
+                        break;
+                    case "H":
+                        pile.Name = Move.PileName.HEAP;
+                        break;
+                    case "B":
+                        pile.Name = Move.PileName.BASEHEAP;
+                        break;
+                    case "D":
+                        pile.Name= Move.PileName.DECK;
+                        return pile;
+                }
+                pile.Number= this.Number; 
+                return pile;
+            }
+        }
 
         [TestMethod]
         public void TestEmptyAndPush()

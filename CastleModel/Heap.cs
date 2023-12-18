@@ -17,6 +17,16 @@ namespace CastleModel
             Name = "H";
             Number = number;
         }
+        public override Move.Pile MovePile
+        {
+            get
+            {
+                Move.Pile pile = new Move.Pile();
+                pile.Name = Move.PileName.HEAP;
+                pile.Number = this.Number;
+                return pile;
+            }
+        }
 
         public override void ApplyMove(Castle castle, Move move)
         {

@@ -181,5 +181,30 @@ namespace CastleModel
             ApplyMove(move1);
         }
 
+        public Move? SearchMoveToBaseHeap()
+        {   Move? move = null;
+            foreach (BaseHeap b in baseHeaps)
+            {
+                foreach(Column c in Columns)
+                {
+                    if (!c.Empty && b.canPush(c.Last))
+                    {
+                        move = new Move(c, b);
+                        return move;
+                    }
+                }
+
+                foreach (Heap h in Heaps)
+                {
+                    if (!h.Empty && b.canPush(h.Last))
+                    {
+                         move = new Move(h, b);
+                        return move;
+                    }
+                }
+
+            }
+            return move;
+        }
     }
 }

@@ -24,33 +24,41 @@ namespace ConsoleCastle
             string ans = "";
             do
             {
-
-
                 console.Clear();
                 console.Print(castle);
                 console.Refresh();
-
-                Console.WriteLine("Faire un deplacement ou STOP");
-                ans = Console.ReadLine().ToUpper();
-                if(!ans.StartsWith("S") && ans != "")
-                {
-
-                
-                try
-                {
-                    castle.ApplyMove(ans);
-                    console.Clear();
-                    console.Print(castle);
-                    console.Refresh();
-
+                Move? dep = castle.SearchMoveToBaseHeap();
+                if(dep is not null)
+                {   
+                    Thread.Sleep(1000); // Attente d’une seconde, adaptez le temps d’attente si nécessaire…
+                    castle.ApplyMove(dep);
+                    ans = "ez";
                 }
-                catch (Exception) { Console.WriteLine("ceci n est pas un movement");
-                        Console.ReadKey();
+                else
+                {
+                    Console.WriteLine("Faire un deplacement ou STOP");
+                    ans = Console.ReadLine().ToUpper();
+                    if (!ans.StartsWith("S") && ans != "")
+
+                    {
+                        try
+                        {
+                            castle.ApplyMove(ans);
+                            console.Clear();
+                            console.Print(castle);
+                            console.Refresh();
+
+                        }
+                        catch (Exception)
+                        {
+                            Console.WriteLine("ceci n est pas un movement");
+                            Console.ReadKey();
+                        }
+
                     }
-                
-                }
-                
 
+                }
+                              
             } while ((!ans.StartsWith("S") && ans != "")&&!castle.Finished);
             console.Clear();
             

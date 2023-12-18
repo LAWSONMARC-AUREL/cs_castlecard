@@ -68,5 +68,11 @@ namespace CastleModel
             }
 
         }
+
+        public Move(CastleModel.Pile src_pile, CastleModel.Pile des_pile)
+        {
+            From = src_pile.MovePile;
+            To = des_pile.MovePile;
+        }
     }
 }

@@ -25,6 +25,7 @@ namespace CastleModel
 
             }
         }
+        public abstract Move.Pile MovePile { get; }
 
         public bool Empty { get { return cards.Count == 0; } }
         public string Name { get; set; }

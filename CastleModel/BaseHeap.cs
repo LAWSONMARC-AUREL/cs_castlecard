@@ -23,5 +23,15 @@ namespace CastleModel
             Number = number;
             Name = "B";
         }
+        public override Move.Pile MovePile
+        {
+            get
+            {
+                Move.Pile pile = new Move.Pile();
+                pile.Name = Move.PileName.BASEHEAP;
+                pile.Number = this.Number;
+                return pile;
+            }
+        }
     }
 }

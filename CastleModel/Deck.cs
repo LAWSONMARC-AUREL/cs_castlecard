@@ -7,8 +7,15 @@ using System.Threading.Tasks;
 namespace CastleModel
 {
     public  class Deck : Pile
-    {
+    {   
+        
         private Heap[] heaps;
+        public override Move.Pile MovePile { get
+            {
+                Move.Pile pile = new Move.Pile();
+                pile.Name = Move.PileName.DECK;
+                return pile;
+            } }
         public override bool canPush(Card card)
         {
             return false;
