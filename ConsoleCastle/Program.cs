@@ -17,7 +17,7 @@ for (int i = 12; i > 9; i--)
     column.Push(cardcol);
     
 }
-*/
+
 Castle castle=new Castle();
 castle.Distribute();
 cc.Print(castle);
@@ -27,4 +27,7 @@ Task.Delay(2000).Wait();
 cc.Clear();
 cc.Refresh();
 */
+
+CastlePlay game = new CastlePlay();
+game.Play();
 

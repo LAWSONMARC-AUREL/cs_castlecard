@@ -106,7 +106,7 @@ namespace CastleModel
                 case Move.PileName.DECK:
                     return Deck;
             }
-            if (pile.Number < 0 || pile.Number >= _pile.Length)
+            if (pile.Number < 0 || pile.Number > _pile.Length)
             {
                 throw new ArgumentException($"Le numéro de pile {pile.Number} n'existe pas pour {pile.Name.ToString()} ");
 

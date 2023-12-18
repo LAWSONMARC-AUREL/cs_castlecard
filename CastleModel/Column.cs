@@ -45,7 +45,7 @@ namespace CastleModel
             }
             else if(move.From.Name == Move.PileName.COLUMN)
             {
-                int? n = castle.GetColumnFor(Last,false);
+                int? n = castle.GetColumnFor(First,false);
                 if (n == null)
                 {
                     throw new ArgumentException($"Aucun déplacement possible depuis le tas de distribution {Name} vers une colonne");
@@ -53,7 +53,7 @@ namespace CastleModel
                 move.To.Number = n;
                 Pile c = castle.GetPile(move.To);
 
-                for (int i = 0; i < cards.Count() - 1;i++)
+                for (int i = 0; i < cards.Count();i++)
                 {
                     c.Push(this.cards[i]);
                 }

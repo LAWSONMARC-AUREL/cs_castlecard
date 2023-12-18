@@ -51,6 +51,7 @@ namespace CastleModel
                 throw new InvalidOperationException("la pile est vide");
             }
             Card card = Last;
+            card.Visible = true;
            cards.RemoveAt(cards.Count - 1);
            return card;
         }
