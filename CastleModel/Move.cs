@@ -33,7 +33,8 @@ namespace CastleModel
         public Move(string s)
         {
             s= s.ToUpper().Trim();
-            Regex regex = new Regex(@"^(?<Pile1>D)$|^(?<Pile1>H)(?<n1>[1-3])\s+(?<Pile2>[BC])$|^(?<Pile1>C)(?<n1>[1-6])\s+(?<Pile2>[CB])$");
+            //Regex regex = new Regex(@"^(?<Pile1>D)$|^(?<Pile1>H)(?<n1>[1-3])\s+(?<Pile2>[BC])$|^(?<Pile1>C)(?<n1>[1-6])\s+(?<Pile2>[CB])$");
+            Regex regex = new Regex(@"^(?<Pile1>D)$|^(?<Pile1>H)(?<n1>[1-3])$|^(?<Pile1>C)(?<n1>[1-6])$");
             Match match = regex.Match(s);
             if (!match.Success)
             {
@@ -56,6 +57,7 @@ namespace CastleModel
                         From = new Pile { Name = PileName.COLUMN, Number = nb };
                         break;
                 }
+                /*
                 switch (match.Groups["Pile2"].Value)
                 {
                     case "B":
@@ -65,7 +67,8 @@ namespace CastleModel
                         To = new Pile { Name = PileName.COLUMN, Number = null };
                         break;
                 }
-            }
+                */
+            }   
 
         }
 

@@ -30,7 +30,21 @@ namespace CastleModel
 
         public override void ApplyMove(Castle castle, Move move)
         {
-           
+            Pile? p = null;
+            if (move.To == null)
+            {
+                p = castle.SearchPileForCard(CardToMove);
+                if (p == null)
+                {
+                    throw new ArgumentException("aucune pile de destination trouvée");
+                }
+                move.To = p.MovePile;
+            }
+            else
+            {
+                p = castle.GetPile(move.To);
+            }
+            /*
             if (move.To.Name == Move.PileName.BASEHEAP) 
             {
                 int? n = castle.GetBaseHeapFor(Last);
@@ -55,9 +69,22 @@ namespace CastleModel
                 Pile c = castle.GetPile(move.To);
                 c.Push(this.pop());
             }
-
-
+            
+            }
+            */
+            p.Push(this.pop());
         }
 
+        public  override Card? CardToMove
+        {
+            get
+            {
+                if (!Empty)
+                {
+                    return Last;
+                }
+                return null;
+            }
+        }
     }
 }

@@ -25,6 +25,7 @@ namespace ConsoleCastle
             do
             {
                 console.Clear();
+                Console.Clear();
                 console.Print(castle);
                 console.Refresh();
                 Move? dep = castle.SearchMoveToBaseHeap();
@@ -32,21 +33,18 @@ namespace ConsoleCastle
                 {   
                     Thread.Sleep(1000); // Attente d’une seconde, adaptez le temps d’attente si nécessaire…
                     castle.ApplyMove(dep);
-                    ans = "ez";
                 }
                 else
                 {
                     Console.WriteLine("Faire un deplacement ou STOP");
                     ans = Console.ReadLine().ToUpper();
-                    if (!ans.StartsWith("S") && ans != "")
+                    if (!String.IsNullOrEmpty(ans) && !ans.StartsWith("S"))
 
                     {
                         try
                         {
                             castle.ApplyMove(ans);
-                            console.Clear();
-                            console.Print(castle);
-                            console.Refresh();
+                            
 
                         }
                         catch (Exception)
@@ -59,9 +57,11 @@ namespace ConsoleCastle
 
                 }
                               
-            } while ((!ans.StartsWith("S") && ans != "")&&!castle.Finished);
+            } while ((!ans.StartsWith("S") && ans!=null) &&!castle.Finished);
             console.Clear();
-            
+
+            console.Print(castle);
+            console.Refresh();
         }
     }
 }

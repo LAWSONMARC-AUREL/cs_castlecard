@@ -206,5 +206,34 @@ namespace CastleModel
             }
             return move;
         }
-    }
+
+        public Pile? SearchPileForCard(Card? card)
+        {   
+            if (card == null)
+            {
+                throw new ArgumentException("Aucune carte à déplacer");
+            }
+            else
+            {
+                foreach(BaseHeap b in baseHeaps)
+                {
+                    if (b.canPush(card)) { return b; }
+                }
+
+                foreach(Column col in Columns)
+                { 
+                    if (!col.Empty && col.canPush(card)) 
+                    { 
+                        return col; 
+                    } 
+                }
+
+                foreach(Column col in Columns) { if (col.Empty) { return col; } }
+            }
+            return null;
+        }
+    }   
+
+
+
 }

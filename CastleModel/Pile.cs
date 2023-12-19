@@ -71,5 +71,7 @@ namespace CastleModel
         {
             throw new ArgumentException($"Un déplacement depuis la pile {this.Name}");
         }
+
+        public virtual Card? CardToMove { get; }
     }
 }

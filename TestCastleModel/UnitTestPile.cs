@@ -92,17 +92,6 @@ namespace TestCastleModel
             Assert.AreEqual(pile.Last, card1);
 ;            
         }
-
-       
-
-        
-       
-
-
-
-
-        
-
-       
+  
     }
 }
